@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://shivanshuguptaportfolio.me/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090909'/%3E%3Cpath d='M45 16H24L16 24v8h22v9H16v7h26l6-7V25H26v-2h19z' fill='%23eb2535'/%3E%3C/svg%3E">
 <script src="theme.4b3d078ea7d3.min.js" integrity="sha384-lOYt3G5CfXBZQ5pDnES3rN0zq6uuqfH3zsd89BdIhK9tl3G/6T4Pnr7eKJNwihZt" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="site.56700c09dc1c.min.css" integrity="sha384-lwiBfCUUZ+ofi1fY+BzppVArWSl5CFEJBoRAfGhvFMgAO+nmjc8tBkyXi7p9RHEp" crossorigin="anonymous">
+<link rel="stylesheet" href="site.3544ac24f573.min.css" integrity="sha384-/SWtMkuVdJVcVw29RFByNSy8pXqY571HJzZEHpFxyZnGah9BflPXcVwMUVoub4xm" crossorigin="anonymous">
 <script src="site.1afd2edb2d3d.min.js" integrity="sha384-J7mxrfxImYtLTq1C4CvxVINbGZTGkL33CS6VnEI3eXwvUncnDgcMP6fJdY04cXF9" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -83,6 +83,7 @@
 <p>The demo lets you browse held-out digits, inspect mistakes, and compare recorded timings by batch size.</p>
 <div class="case-links">
 <a class="portfolio-action primary-action" href="cuda-demo.html">Try the digit demo <span aria-hidden="true">↗</span></a>
+<a class="portfolio-action" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching.">View source <span aria-hidden="true">↗</span></a>
 <a class="portfolio-link" href="#cuda-inference-benchmark">Inference benchmarks <span aria-hidden="true">↓</span></a>
 <a class="portfolio-link" href="#cuda-gemm">GEMM lab <span aria-hidden="true">↓</span></a>
 </div>
@@ -92,6 +93,26 @@
 <div><dt>CUDA predictions matching PyTorch</dt><dd>360 / 360</dd></div>
 <div><dt>Lower GPU-resident latency with fusion · batch 128</dt><dd>13.7%</dd></div>
 </dl>
+<div class="cuda-project-evidence">
+<figure class="cuda-dashboard">
+<a href="assets/cuda/windows-live-cuda.jpg">
+<img src="assets/cuda/windows-live-cuda.jpg" alt="Windows CUDA dashboard showing a correct prediction for digit 5 and a completed batch-128 benchmark" width="1290" height="846" loading="lazy" decoding="async">
+</a>
+<figcaption>Windows dashboard running native CUDA inference. The timing panel shows a separate live benchmark run.</figcaption>
+</figure>
+<figure class="cuda-pipeline" aria-labelledby="cuda-pipeline-title">
+<figcaption id="cuda-pipeline-title">Inside the fused CUDA kernel</figcaption>
+<ol>
+<li><strong>Convolution</strong><span>Four lanes compute the four values in a 2 × 2 window using inputs staged in shared memory.</span></li>
+<li><strong>ReLU</strong><span>Each lane clamps its result to zero or above.</span></li>
+<li><strong>Max pooling</strong><span>Warp shuffles find the maximum. One lane writes the pooled value to global memory.</span></li>
+</ol>
+<div class="case-links">
+<a class="portfolio-link" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching./blob/81d479c878d769d915bf7938bea06c74895c782e/vision/inference.cu#L69-L88">Read the kernel <span aria-hidden="true">↗</span></a>
+<a class="portfolio-link" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching./blob/main/vision/BENCHMARK.md">Reproduce the benchmark <span aria-hidden="true">↗</span></a>
+</div>
+</figure>
+</div>
 </article>
 <div class="case-study-grid">
 <article class="case-study" id="verdyn-case-study" aria-labelledby="verdyn-case-title">

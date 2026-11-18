@@ -10,7 +10,7 @@ I’m an MCA student focused on applied AI, computer vision, and GPU computing. 
 
 | Project | What it does |
 | --- | --- |
-| [CUDA Core Project](https://shivanshuguptaportfolio.me/#cuda-core-project) | Runs a trained digit classifier with custom CUDA C++ kernels and measures when GPU batching pays off. Includes an [interactive demo](https://shivanshuguptaportfolio.me/cuda-demo.html) and an [FP32 GEMM lab](https://shivanshuguptaportfolio.me/#cuda-gemm). |
+| [CUDA Core Project](https://shivanshuguptaportfolio.me/#cuda-core-project) | Runs a trained digit classifier with custom CUDA C++ kernels and measures when GPU batching pays off. [Try the demo](https://shivanshuguptaportfolio.me/cuda-demo.html) · [View source](https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching.) |
 | [Verdyn](https://shivanshuguptaportfolio.me/#verdyn-case-study) | Compares campus energy and water use from hourly CSV data. |
 | [TradeVelocity](https://shivanshuguptaportfolio.me/#tradevelocity-case-study) | A team-built stock order-matching simulator. I worked on matching rules and order-book correctness. |
 | [InvenTrack](https://github.com/sgshiv001/inventrack-inventory-management) | A desktop inventory workspace for stock, purchase orders, and CSV imports. |
@@ -21,6 +21,7 @@ I’m an MCA student focused on applied AI, computer vision, and GPU computing. 
 
 - **Visual pattern matching thesis** reports results for the original classical classifier experiment. [Read the report (PDF)](src/assets/research/visual-pattern-matching-thesis.pdf)
 - **CUDA inference** measured 96.39% accuracy for the trained CNN. Both custom CUDA paths matched all 360 PyTorch predictions. [View the inference results](https://shivanshuguptaportfolio.me/#cuda-inference-benchmark)
+- **FP32 matrix multiplication** compares three custom CUDA kernels with cuBLAS. [View the GEMM lab](https://shivanshuguptaportfolio.me/#cuda-gemm)
 
 ## Run locally
 

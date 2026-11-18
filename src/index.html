@@ -97,6 +97,7 @@
             <p>The demo lets you browse held-out digits, inspect mistakes, and compare recorded timings by batch size.</p>
             <div class="case-links">
               <a class="portfolio-action primary-action" href="cuda-demo.html">Try the digit demo <span aria-hidden="true">↗</span></a>
+              <a class="portfolio-action" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching.">View source <span aria-hidden="true">↗</span></a>
               <a class="portfolio-link" href="#cuda-inference-benchmark">Inference benchmarks <span aria-hidden="true">↓</span></a>
               <a class="portfolio-link" href="#cuda-gemm">GEMM lab <span aria-hidden="true">↓</span></a>
             </div>
@@ -106,6 +107,26 @@
             <div><dt>CUDA predictions matching PyTorch</dt><dd>360 / 360</dd></div>
             <div><dt>Lower GPU-resident latency with fusion · batch 128</dt><dd>13.7%</dd></div>
           </dl>
+          <div class="cuda-project-evidence">
+            <figure class="cuda-dashboard">
+              <a href="assets/cuda/windows-live-cuda.jpg">
+                <img src="assets/cuda/windows-live-cuda.jpg" alt="Windows CUDA dashboard showing a correct prediction for digit 5 and a completed batch-128 benchmark" width="1290" height="846" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Windows dashboard running native CUDA inference. The timing panel shows a separate live benchmark run.</figcaption>
+            </figure>
+            <figure class="cuda-pipeline" aria-labelledby="cuda-pipeline-title">
+              <figcaption id="cuda-pipeline-title">Inside the fused CUDA kernel</figcaption>
+              <ol>
+                <li><strong>Convolution</strong><span>Four lanes compute the four values in a 2 × 2 window using inputs staged in shared memory.</span></li>
+                <li><strong>ReLU</strong><span>Each lane clamps its result to zero or above.</span></li>
+                <li><strong>Max pooling</strong><span>Warp shuffles find the maximum. One lane writes the pooled value to global memory.</span></li>
+              </ol>
+              <div class="case-links">
+                <a class="portfolio-link" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching./blob/81d479c878d769d915bf7938bea06c74895c782e/vision/inference.cu#L69-L88">Read the kernel <span aria-hidden="true">↗</span></a>
+                <a class="portfolio-link" href="https://github.com/sgshiv001/GPU-Accelerated-Visual-Pattern-Matching./blob/main/vision/BENCHMARK.md">Reproduce the benchmark <span aria-hidden="true">↗</span></a>
+              </div>
+            </figure>
+          </div>
         </article>
         <div class="case-study-grid">
           <article class="case-study" id="verdyn-case-study" aria-labelledby="verdyn-case-title">

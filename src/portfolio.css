@@ -277,6 +277,25 @@ main > .chapter:not(.hero)::before { background: linear-gradient(90deg, #8e99fb,
 .cuda-feature { padding: clamp(22px, 3vw, 36px); background: linear-gradient(135deg, var(--surface-raised), var(--panel) 72%); }
 .cuda-feature p + p:not(.case-kicker) { margin-top: .65rem; }
 .cuda-feature .case-links { margin-top: .45rem; }
+.cuda-project-evidence {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 30px);
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.cuda-project-evidence figure { margin: 0; }
+.cuda-dashboard a { display: block; border-radius: 8px; }
+.cuda-dashboard img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.cuda-dashboard figcaption { margin-top: 8px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.cuda-pipeline figcaption { color: var(--text); font: 600 1.23rem/1.3 var(--headline); }
+.cuda-pipeline ol { display: grid; gap: 16px; padding: 0; margin: 14px 0 6px; list-style: none; }
+.cuda-pipeline li { position: relative; padding: 8px 12px; border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 6px; background: var(--panel); }
+.cuda-pipeline li + li::before { content: ''; position: absolute; top: -17px; left: 17px; height: 16px; border-left: 1px solid var(--accent); }
+.cuda-pipeline li strong, .cuda-pipeline li span { display: block; }
+.cuda-pipeline li span { color: var(--muted); font-size: .84rem; line-height: 1.5; }
 #thesis-research .portfolio-link { margin-left: .7rem; }
 .research-stats { gap: 8px; }
 .research-stats > div { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; }
@@ -361,6 +380,7 @@ html.motion-paused { scroll-behavior: auto; }
   .hero-bottom { display: none; }
   .about-section { display: grid; grid-template-columns: minmax(0, 1fr); }
   .case-study-grid { margin-bottom: 34px; }
+  .cuda-project-evidence { grid-template-columns: minmax(0, 1fr); }
   #thesis-research .portfolio-link { display: flex; margin-left: 0; }
   .goal-panel { display: block; }
   .goal-bottom { margin-top: 20px; padding: 12px 0 0; border: 0; border-top: 1px solid #b0bfff66; }
