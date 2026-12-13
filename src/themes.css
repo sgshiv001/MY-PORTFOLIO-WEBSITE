@@ -127,10 +127,8 @@
 [data-theme="light"] .github-source-status, [data-theme="light"] .github-source-date { color: #3f4278; }
 [data-theme="light"] .refresh-project { color: #444879; border-color: #878bb3; }
 @media (max-width:700px) {
-  .theme-tools { right: max(16px,env(safe-area-inset-right)); }
   .theme-icon-toggle { width: 44px; height: 44px; }
   .theme-system { font-size: .8rem; }
-  .section-menu-toggle, .section-menu-open .section-menu-toggle { right: calc(max(16px,env(safe-area-inset-right)) + 54px); }
   .project-pagination { gap: 2px; }
   .project-pagination button { width: 42px; }
 }
