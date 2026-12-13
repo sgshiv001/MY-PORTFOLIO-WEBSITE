@@ -2,9 +2,15 @@
 
 I’m an MCA student focused on applied AI, computer vision, and GPU computing. My latest project implements native CUDA inference for a handwritten-digit classifier and compares custom matrix multiplication kernels against cuBLAS.
 
-**[Visit the live portfolio](https://shivanshuguptaportfolio.me/)** · [Résumé and contact](https://shivanshuguptaportfolio.me/#contact) · [Release history](CHANGELOG.md)
+**[Visit the live portfolio](https://shivanshuguptaportfolio.me/)** · [CUDA lab](https://shivanshuguptaportfolio.me/#cuda-core-project) · [Résumé and contact](https://shivanshuguptaportfolio.me/#contact) · [Release history](CHANGELOG.md)
 
-[![Live portfolio homepage showing the orbital backdrop, portrait, and navigation](docs/images/portfolio-home.jpg)](https://shivanshuguptaportfolio.me/)
+## Black & White redesign
+
+Version 18 introduced the monochrome homepage, an animated CUDA chip that displays two recorded digit predictions, and separate tabs for CUDA, Software, and Research. Version 19 improves the spacing of the navigation controls on phones.
+
+[![Black & White portfolio homepage with a grayscale portrait and bold black type](docs/images/v18-black-white-home.jpg)](https://shivanshuguptaportfolio.me/)
+
+[View the mobile screenshot](docs/images/v19-black-white-mobile.jpg)
 
 ## Selected work
 
@@ -18,6 +24,8 @@ I’m an MCA student focused on applied AI, computer vision, and GPU computing. 
 | [NEET Fortress](https://github.com/sgshiv001/NEET-Fortress) | An exam practice and question-bank prototype. |
 
 ## Research and experiments
+
+[![CUDA lab showing the illustrated GPU layers and a recorded prediction for a handwritten 5](docs/images/v18-black-white-cuda-lab.jpg)](https://shivanshuguptaportfolio.me/#cuda-core-project)
 
 - **Visual pattern matching thesis** reports results for the original classical classifier experiment. [Read the report (PDF)](src/assets/research/visual-pattern-matching-thesis.pdf)
 - **CUDA inference** measured 96.39% accuracy for the trained CNN. Both custom CUDA paths matched all 360 PyTorch predictions. [View the inference results](https://shivanshuguptaportfolio.me/#cuda-inference-benchmark)
