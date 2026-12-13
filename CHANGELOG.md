@@ -1,9 +1,10 @@
 # Portfolio release history
 
-[The live portfolio](https://shivanshuguptaportfolio.me/) runs **Sites v19**. Dates are in India Standard Time.
+[The live portfolio](https://shivanshuguptaportfolio.me/) runs **Sites v20**. Dates are in India Standard Time.
 
 | Sites version | Published | Website update |
 | --- | --- | --- |
+| **v20** | 13 Dec 2026 | Replaced the visible Sections label on phones with a circular menu icon that switches to a close icon while the drawer is open. [Mobile screenshot](docs/images/v20-black-white-mobile.jpg) |
 | **v19** | 13 Dec 2026 | Fixed spacing between the motion, theme, and Sections controls in the mobile header. The smallest screens use a compact menu icon. [Mobile screenshot](docs/images/v19-black-white-mobile.jpg) |
 | **v18** | 13 Dec 2026 | Made Black & White the default. Added the animated portrait cover, an interactive GPU illustration using recorded digit predictions, and separate CUDA, Software, and Research tabs. Improved the contrast of the footer theme control. [Homepage screenshot](docs/images/v18-black-white-home.jpg) · [CUDA lab screenshot](docs/images/v18-black-white-cuda-lab.jpg) |
 | **v17** | 18 Nov 2026 | Added CUDA source and reproduction links, the Windows dashboard screenshot, a fused-kernel diagram, and updated technical résumé results. |

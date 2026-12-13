@@ -6,11 +6,11 @@ I’m an MCA student focused on applied AI, computer vision, and GPU computing. 
 
 ## Black & White redesign
 
-Version 18 introduced the monochrome homepage, an animated CUDA chip that displays two recorded digit predictions, and separate tabs for CUDA, Software, and Research. Version 19 improves the spacing of the navigation controls on phones.
+Version 18 introduced the monochrome homepage, an animated CUDA chip that displays two recorded digit predictions, and separate tabs for CUDA, Software, and Research. The mobile header uses a compact menu button.
 
 [![Black & White portfolio homepage with a grayscale portrait and bold black type](docs/images/v18-black-white-home.jpg)](https://shivanshuguptaportfolio.me/)
 
-[View the mobile screenshot](docs/images/v19-black-white-mobile.jpg)
+[View the mobile screenshot](docs/images/v20-black-white-mobile.jpg)
 
 ## Selected work
 
