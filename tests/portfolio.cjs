@@ -112,7 +112,11 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   d.querySelector('#cuda-core-project a[href="#cuda-inference-benchmark"]').click();
   assert.deepEqual(visiblePanel(), ['research']);
   const toggle=d.querySelector('.section-menu-toggle');
+  assert.equal(toggle.getAttribute('aria-label'),'Open menu');
+  assert.equal(toggle.textContent.trim(),'☰');
   toggle.click();
+  assert.equal(toggle.getAttribute('aria-label'),'Close menu');
+  assert.equal(toggle.textContent.trim(),'×');
   assert.equal(d.querySelector('.page-shell').inert,true);
   assert.equal(d.querySelector('.section-sidebar').inert,false);
   assert.equal(toggle.getAttribute('aria-expanded'),'true');
@@ -122,6 +126,7 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   assert.equal(d.querySelector('.page-shell').inert,false);
   assert.equal(d.querySelector('.section-sidebar').inert,true);
+  assert.equal(toggle.getAttribute('aria-label'),'Open menu');
   toggle.click();
   researchLink.click();
   await settle();

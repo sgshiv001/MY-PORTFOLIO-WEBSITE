@@ -13,7 +13,7 @@ let chapterFramePending = false;
 function setChapterMenu(open, restoreFocus = false) {
   document.body.classList.toggle('section-menu-open', open);
   chapterMenuButton.setAttribute('aria-expanded', String(open));
-  chapterMenuButton.setAttribute('aria-label', open ? 'Close sections' : 'Open sections');
+  chapterMenuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   chapterMenuButton.querySelector('[aria-hidden]').textContent = open ? '×' : '☰';
   chapterMenuScrim.hidden = !open;
   chapterNavigation.inert = mobileChapterMenu.matches && !open;
