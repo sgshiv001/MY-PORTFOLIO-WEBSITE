@@ -1,0 +1,85 @@
+/* Shared navigation, archive tabs and contact layout. */
+.burst {
+  display:inline-block; width:1em; height:1em; flex:none; margin:0;
+  background:repeating-conic-gradient(from -7.5deg, var(--signal) 0deg 15deg,transparent 15deg 30deg);
+  border-radius:50%;
+}
+[data-theme] .sidebar-brand, [data-theme] .brand-mark {
+  gap:3px; color:var(--text); letter-spacing:-.11em; font:700 2.1rem/1 var(--headline);
+}
+[data-theme] .sidebar-brand .burst, [data-theme] .brand-mark .burst {
+  align-self:flex-start; font-size:1rem; margin:1px 0 0 2px;
+}
+[data-theme] .section-nav-link { border-radius:40px; color:var(--muted); font:600 .9rem/1.25 var(--body); }
+[data-theme] .section-nav-link.is-active { background:transparent; border-color:var(--text); color:var(--text); }
+[data-theme] .theme-icon-toggle, [data-theme] .motion-toggle { border-radius:50%; background:transparent; }
+[data-theme] .scroll-progress span { background:var(--signal); }
+@media(min-width:701px) {
+  [data-theme] .section-sidebar { grid-template-columns:1fr auto 1fr; padding-inline:var(--gutter); gap:0; }
+  .section-sidebar .sidebar-brand { justify-self:start; }
+  [data-theme] .section-nav-link { min-height:38px; padding:6px clamp(8px,1.25vw,24px); }
+}
+@media(min-width:701px) and (max-width:960px) {
+  [data-theme] .section-sidebar { padding-inline:16px; grid-template-columns:auto 1fr 94px; }
+  .theme-tools { right:16px; }
+  [data-theme] .section-nav-link { font-size:.8rem; padding-inline:6px; }
+}
+/* The tabs share stable fragment URLs with links into the case studies. */
+#projects .chapter-title span, #contact-title span { display:inline; color:var(--signal); }
+#projects .chapter-summary { font-size:1rem; letter-spacing:normal; max-width:62ch; }
+.work-tabs { display:flex; gap:4px; }
+.work-tabs a {
+  padding:.9em 2em; background:var(--surface-raised); color:var(--text);
+  border-radius:14px 14px 0 0; border:1px solid var(--border); border-bottom:0;
+  font:600 1rem/1.4 var(--headline); transition:background .2s ease;
+}
+.work-tabs a:is(:hover,[aria-selected=true]) { color:white; background:var(--primary); border-color:transparent; }
+.work-tabs a:focus-visible { outline-offset:-4px; outline:2px solid currentColor; }
+.work-files { scroll-margin-top:64px; padding:0; border-top:3px solid var(--primary); background:none; }
+.work-files[hidden] { display:none; }
+.work-files[role=tabpanel] { animation:open-file .32s var(--motion-ease); }
+/* Keep anchor geometry stable while the old reveal styles fade in. */
+#projects .work-files .reveal { transform:none; }
+@keyframes open-file { from { opacity:.42; } }
+#software { padding-top:24px; }
+#research[role=tabpanel] > .chapter-heading { display:none; }
+.work-files > .research-feature:first-of-type { border-radius:0 0 14px 14px; border-top:0; }
+#projects .research-stats > div { border:0; border-left:2px solid var(--accent); border-radius:0; }
+#projects .research-stats dd { font-size:clamp(1.4rem,2.15vw,2.3rem); letter-spacing:-.04em; }
+#projects .research-stats dt, .portfolio-link, .portfolio-action { font-size:.88rem; }
+#projects .portfolio-action.primary-action, #contact .form-submit, #contact .download-button:not(.secondary) { background:var(--primary); color:var(--on-primary); }
+#projects .research-feature p:not(.case-kicker,.benchmark-details) { font-size:1rem; }
+[data-theme] #contact { grid-template-columns:minmax(0,1fr) minmax(0,.72fr); align-items:center; gap:52px 8%; }
+#contact-title { color:white; font-size:clamp(3.4rem,7vw,7.6rem); }
+#contact-title span { font-size:inherit; margin:0; }
+[data-theme] #contact .contact-heading p { font-size:1rem; max-width:42ch; color:#c9cbd2; }
+[data-theme] #contact :is(.social-link,.social-link span,.contact-heading a,.contact-heading p span,.footer-note) { color:#fafafa; border-color:#ffffff4a; }
+#contact .contact-heading a:hover { text-decoration:underline; }
+/* Contact stays dark, so its footer controls use the same contrast in both modes. */
+[data-theme] #contact .footer-note > :is(a, .replay-intro) { color: inherit; }
+#contact .theme-system {
+  justify-self: start;
+  color: inherit;
+  background: #202020;
+  border-color: #777;
+}
+#contact .theme-system:hover { background: #373737; border-color: #bdbdbd; }
+#contact .theme-system:focus-visible { outline-color: currentColor; }
+.contact-print {
+  width:90%; max-width:356px; justify-self:center; margin:0; transform:rotate(5deg); padding:10px;
+  background:#f3f3f3; color:#1a1a1a; box-shadow:0 20px 44px #0008;
+}
+.contact-print img { width:100%; height:auto; display:block; filter:grayscale(1); background:linear-gradient(145deg,#999,#444); }
+.contact-print figcaption { padding:13px 8px 5px; font:600 1.2rem/1.2 var(--headline); }
+#contact .contact-details { grid-column:1/-1; width:100%; color:var(--text); }
+#contact .contact-form { display:grid; grid-template-columns:1fr; gap:20px; }
+#contact .contact-form > * { grid-column:1/-1; }
+#contact .contact-form .form-submit { justify-self:start; }
+@media(min-width:701px) and (max-width:920px) {
+  .folder-stage { aspect-ratio:1.65; }
+}
+@media(max-width:700px) {
+  .work-tabs a { flex:1; text-align:center; padding:.95em .4em; font-size:.91rem; }
+  [data-theme] #contact { grid-template-columns:100%; gap:34px; }
+  .contact-print { width:68%; margin-bottom:15px; }
+}

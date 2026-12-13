@@ -1,7 +1,7 @@
 'use strict';
 // Side navigation follows ordinary page scroll without intercepting the mouse wheel.
 const chapterLinks = [...document.querySelectorAll('.section-nav-link')];
-const chapters = [...document.querySelectorAll('[data-chapter]')];
+const chapters = [...document.querySelectorAll('main > [data-chapter]')];
 const chapterMenuButton = document.querySelector('.section-menu-toggle');
 const chapterMenuScrim = document.querySelector('.section-menu-scrim');
 const chapterNavigation = document.getElementById('section-navigation');
@@ -53,6 +53,7 @@ function updateChapters() {
     }
   });
   if (window.scrollY + screen >= document.documentElement.scrollHeight - 6) active = chapters.at(-1)?.id;
+  if (active === 'projects' && document.getElementById('projects').dataset.folder === 'research') active = 'research';
   chapterLinks.forEach(link => {
     const current = link.hash === `#${active}`;
     link.classList.toggle('is-active', current);
@@ -65,3 +66,67 @@ function updateChapters() {
 window.addEventListener('scroll', () => { if (!chapterFramePending) { chapterFramePending = true; requestAnimationFrame(updateChapters); } }, {passive:true});
 window.addEventListener('resize', updateChapters, {passive:true});
 updateChapters();
+
+// Native links still point to visible sections when JavaScript is disabled.
+const work = document.getElementById('projects');
+const workTabs = work.querySelector('.work-tabs');
+const tabs = [...workTabs.querySelectorAll('a')];
+const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+workTabs.setAttribute('role', 'tablist');
+tabs.forEach((tab, i) => {
+  tab.setAttribute('role', 'tab');
+  panels[i].setAttribute('role', 'tabpanel');
+  panels[i].setAttribute('aria-labelledby', tab.id);
+  panels[i].tabIndex = 0;
+});
+
+function revealWork(target) {
+  const panel = target === work ? panels[0] : target?.closest('.work-files');
+  if (!panel) return;
+  panels.forEach((item, i) => {
+    const selected = item === panel;
+    item.hidden = !selected;
+    tabs[i].tabIndex = selected ? 0 : -1;
+    tabs[i].setAttribute('aria-selected', String(selected));
+  });
+  work.dataset.folder = panel.id;
+  work.dispatchEvent(new Event('folderchange'));
+}
+
+function openTab(tab) {
+  if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+  revealWork(document.getElementById(tab.getAttribute('aria-controls')));
+  tab.focus({preventScroll:true});
+  updateChapters();
+}
+workTabs.addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const next = {ArrowLeft:(index + tabs.length - 1) % tabs.length,
+    ArrowRight:(index + 1) % tabs.length, Home:0, End:tabs.length - 1, ' ':index};
+  if (!Object.hasOwn(next, event.key)) return;
+  event.preventDefault();
+  openTab(tabs[next[event.key]]);
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (tabs.includes(link)) {
+    event.preventDefault();
+    openTab(link);
+  } else {
+    // Reveal an inner anchor before the browser computes its scroll position.
+    revealWork(document.getElementById(link.hash.slice(1)));
+  }
+});
+function restoreFolder() {
+  const target = document.getElementById(location.hash.slice(1));
+  const hidden = target?.closest('.work-files')?.hidden;
+  revealWork(target);
+  if (panels.includes(target)) work.scrollIntoView?.();
+  else if (hidden) target.scrollIntoView?.();
+  updateChapters();
+}
+window.addEventListener('hashchange', restoreFolder);
+revealWork(work);
+restoreFolder();

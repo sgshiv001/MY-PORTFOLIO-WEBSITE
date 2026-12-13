@@ -41,10 +41,18 @@ byId("errors").onclick = () => {
 };
 showSample();
 
+const palette = new URLSearchParams(location.search).get('palette');
+const returnToPortfolio = document.querySelector('.identity');
+if (['red-gold', 'red-silver', 'black-grey', 'black-white', 'black-gold'].includes(palette)) {
+  document.documentElement.dataset.palette = palette;
+}
+if (palette === document.documentElement.dataset.palette && returnToPortfolio) {
+  returnToPortfolio.href = '/?palette=' + encodeURIComponent(palette) + '#cuda-core-project';
+}
 const formats = [
-  ["CPU · PyTorch", "cpu_ms", "var(--violet)"],
-  ["CUDA · with copies", "fused_wall_ms", "var(--mint)"],
-  ["CUDA · resident", "fused_gpu_ms", "var(--cyan)"]
+  ["CPU · PyTorch", "cpu_ms", "var(--chart-cpu)"],
+  ["CUDA · with copies", "fused_wall_ms", "var(--chart-copies)"],
+  ["CUDA · resident", "fused_gpu_ms", "var(--chart-resident)"]
 ];
 function showBatch(row) {
   for (const button of byId("batches").children)

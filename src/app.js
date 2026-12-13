@@ -120,9 +120,9 @@ function applyMotionPreference() {
   motionIcon.textContent = motionPaused ? '▷' : 'Ⅱ';
   if (motionPaused) {
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
-    document.documentElement.style.setProperty('--portrait-shift', '0px');
     hero.style.removeProperty('--scene-x');
     hero.style.removeProperty('--scene-y');
+    hero.style.removeProperty('--hero-shift');
   }
 }
 
@@ -171,15 +171,15 @@ if ('IntersectionObserver' in window && !motionPaused) {
   });
 }
 document.addEventListener('focusin', event => event.target.closest('.reveal')?.classList.add('is-visible'));
-let scheduled = false;
-function updateScroll() {
-  const shift = !motionPaused && window.innerWidth > 800 ? Math.min(window.scrollY * .045, 28) : 0;
-  document.documentElement.style.setProperty('--portrait-shift', `${shift}px`);
-  scheduled = false;
-}
-window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }, {passive:true});
-window.addEventListener('resize', updateScroll, {passive:true});
-updateScroll();
+let heroScrollFrame;
+window.addEventListener('scroll', () => {
+  if (motionPaused || heroScrollFrame) return;
+  heroScrollFrame = requestAnimationFrame(() => {
+    heroScrollFrame = 0;
+    if (motionPaused || window.scrollY > hero.offsetHeight + 50) return;
+    hero.style.setProperty('--hero-shift', Math.min(65, window.scrollY * .14) + 'px');
+  });
+}, {passive: true});
 if (window.matchMedia('(pointer:fine)').matches) {
   let sceneFrame;
   hero.addEventListener('pointermove', event => {

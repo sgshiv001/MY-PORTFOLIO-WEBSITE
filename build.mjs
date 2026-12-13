@@ -11,8 +11,8 @@ const output = join(root, 'public-site');
 await mkdir(output, {recursive:true});
 await cp(join(source, 'assets'), join(output, 'assets'), {recursive:true});
 for (const file of ['robots.txt', 'sitemap.xml']) await cp(join(source, file), join(output, file));
-const scripts = ['profile.js', 'project-data.js', 'app.js', 'showcase.js', 'sections.js', 'project-rail.js', 'theme.js'];
-const styles = ['style.css', 'cinematic.css', 'sections.css', 'showcase.css', 'project-rail.css', 'responsive.css', 'themes.css', 'certificates.css', 'work.css', 'portfolio.css'];
+const scripts = ['profile.js', 'project-data.js', 'app.js', 'showcase.js', 'sections.js', 'project-rail.js', 'theme.js', 'digit-scene.js', 'palette-picker.js'];
+const styles = ['style.css', 'cinematic.css', 'sections.css', 'showcase.css', 'project-rail.css', 'responsive.css', 'themes.css', 'certificates.css', 'work.css', 'portfolio.css', 'folders.css', 'studio.css', 'palettes.css', 'palette-picker.css'];
 const read = (name) => readFile(join(source, name), 'utf8');
 const javascript = "document.documentElement.classList.add('js');\n" + (await Promise.all(scripts.map(read))).join('\n;\n');
 const fonts = (await Promise.all(['assets/fonts.css', 'assets/typefaces.css'].map(read)))
@@ -22,7 +22,7 @@ const compiledJs = await transform(javascript, {loader:'js', minify:true, format
 const compiledCss = await transform(css, {loader:'css', minify:true, target:['chrome100', 'safari15'], legalComments:'none', charset:'utf8', sourcemap:false});
 const compiledInit = await transform(await read('theme-init.js'), {loader:'js', minify:true, target:['es2020'], legalComments:'none', sourcemap:false});
 const compiledDemoJs = await transform(await read('cuda-demo.js'), {loader:'js', minify:true, format:'iife', target:['es2020'], legalComments:'none'});
-const compiledDemoCss = await transform(await read('cuda-demo.css'), {loader:'css', minify:true, target:['chrome100', 'safari15'], legalComments:'none'});
+const compiledDemoCss = await transform((await read('cuda-demo.css')) + '\n' + (await read('palettes.css')), {loader:'css', minify:true, target:['chrome100', 'safari15'], legalComments:'none'});
 const hash = (code) => createHash('sha256').update(code).digest('hex').slice(0,12);
 const integrity = (code) => 'sha384-' + createHash('sha384').update(code).digest('base64');
 const jsName = `site.${hash(compiledJs.code)}.min.js`;

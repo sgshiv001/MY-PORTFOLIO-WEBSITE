@@ -97,6 +97,20 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   demoDocument.querySelector('[data-batch="128"]').click();
   assert.match(demoDocument.querySelector('#readout').textContent, /fused CUDA was 23\.15×/);
   demo.window.close();
+  const workTabs = [...d.querySelectorAll('.work-tabs [role="tab"]')];
+  assert.deepEqual(workTabs.map(t=>t.hash), ['#cuda','#software','#research']);
+  const visiblePanel = () => [...d.querySelectorAll('.work-files:not([hidden])')].map(p=>p.id);
+  assert.deepEqual(visiblePanel(), ['cuda']);
+  workTabs[1].click();
+  assert.deepEqual(visiblePanel(), ['software']);
+  workTabs[1].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+  assert.equal(d.activeElement, workTabs[2]);
+  assert.equal(workTabs[2].getAttribute('aria-selected'),'true');
+  assert.deepEqual(visiblePanel(), ['research']);
+  d.querySelector('#thesis-research a[href="#cuda-core-project"]').click();
+  assert.deepEqual(visiblePanel(), ['cuda']);
+  d.querySelector('#cuda-core-project a[href="#cuda-inference-benchmark"]').click();
+  assert.deepEqual(visiblePanel(), ['research']);
   const toggle=d.querySelector('.section-menu-toggle');
   toggle.click();
   assert.equal(d.querySelector('.page-shell').inert,true);
@@ -110,6 +124,8 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   assert.equal(d.querySelector('.section-sidebar').inert,true);
   toggle.click();
   researchLink.click();
+  await settle();
+  assert.deepEqual(visiblePanel(), ['research']);
   assert.equal(toggle.getAttribute('aria-expanded'),'false');
   assert.equal(d.querySelector('.page-shell').inert,false);
   assert.equal(d.getElementById('theme-select'),null);
@@ -134,6 +150,8 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   const card=d.querySelector('.project-card');
   c.observers[0].callback([{isIntersecting:false,target:card}]);
   assert.equal(card.classList.contains('is-visible'),true,'Phone content must remain visible after entry');
+  workTabs[1].click();
+  assert.deepEqual(visiblePanel(), ['software']);
   d.querySelector('#project-next').click();
   assert.equal(d.querySelector('#project-position').textContent,'02 / 05');
   assert.equal(c.behavior(),'smooth');
@@ -221,7 +239,11 @@ function context({mobile=true,dark=true,reduced=false,theme}={}) {
   assert.equal(d.querySelector('link[rel="canonical"]').href,'https://shivanshuguptaportfolio.me/');
   for(const node of d.querySelectorAll('[src],[href]')) {
     const value=node.getAttribute('src')||node.getAttribute('href');
-    if(value && !/^(https?:|data:|mailto:|#)/.test(value)) assert.equal(fs.existsSync(path.join(output,value.split('#')[0])),true,`Missing local asset: ${value}`);
+    if (value && !/^(https?:|data:|mailto:|#)/.test(value)) {
+      const pathname = new URL(value, 'https://shivanshuguptaportfolio.me/').pathname;
+      const asset = pathname === '/' ? 'index.html' : decodeURIComponent(pathname.slice(1));
+      assert.equal(fs.existsSync(path.join(output,asset)),true,'Missing local asset: '+value);
+    }
   }
   const cssPath=d.querySelector('link[rel="stylesheet"]').getAttribute('href');
   const css=fs.readFileSync(path.join(output,cssPath),'utf8');

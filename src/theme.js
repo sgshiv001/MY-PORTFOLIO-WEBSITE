@@ -11,7 +11,7 @@
     toggle.setAttribute('aria-label', label);
     toggle.title = label + (preference === 'system' ? ' · Following your device' : '');
     reset.hidden = preference === 'system';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#080b15' : '#f3f5fd';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#101010' : '#f0eeeb';
   }
   function choose(value) {
     preference = value;

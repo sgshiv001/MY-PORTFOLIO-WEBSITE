@@ -91,5 +91,6 @@
   }, {passive:true});
   window.addEventListener('resize',update,{passive:true});
   track.addEventListener('scrollend',update);
+  document.getElementById('projects').addEventListener('folderchange', update);
   update();
 })();

@@ -1,0 +1,136 @@
+/* Scene colors stay consistent between the cover, CUDA illustration and demo. */
+:root {
+  --hue: 220 36 54;
+  --metal-rgb: 223 190 130;
+  --scene-base: #0b0908;
+  --scene-edge: #211816;
+  --scene-glow: #5b1517;
+  --scene-fade: #210b0d;
+  --scene-ink: #fffcf5;
+  --scene-muted: #e2d0c0;
+  --scene-orb-core: #e43842;
+  --scene-orb-middle: #a51020;
+  --scene-orb-edge: #4b0a10;
+  --scene-grid: #ffffff16;
+  --scene-ghost: #100b0cd9;
+  --portrait-brightness: .86;
+  --chart-cpu: #bdb9b4;
+  --chart-copies: #e0bd7e;
+  --chart-resident: #ed5b68;
+  --chip-pixel: 255 220 162;
+}
+:root[data-palette="red-silver"] {
+  --hue: 233 40 61;
+  --metal-rgb: 214 222 231;
+  --scene-base: #0d0e11;
+  --scene-edge: #1c1f27;
+  --scene-glow: #62091b;
+  --scene-fade: #220810;
+  --scene-ink: #f9fbff;
+  --scene-muted: #dadce2;
+  --scene-orb-core: #ed284a;
+  --scene-orb-middle: #ac0d2e;
+  --scene-orb-edge: #510717;
+  --scene-ghost: #121419d9;
+  --gold: #d8e1ec;
+  --accent: #f193a1;
+  --chart-cpu: #a5abb6;
+  --chart-copies: #d6dee7;
+  --chart-resident: #ed5d73;
+  --chip-pixel: 229 242 255;
+  --portrait-brightness: 1.04;
+}
+:root[data-palette="black-grey"] {
+  --hue: 168 174 183;
+  --metal-rgb: 173 179 188;
+  --scene-base: #0c0d0f;
+  --scene-edge: #202226;
+  --scene-glow: #41454c;
+  --scene-fade: #212327;
+  --scene-ink: #edefef;
+  --scene-muted: #c3c8ce;
+  --scene-orb-core: #737a82;
+  --scene-orb-middle: #3d4248;
+  --scene-orb-edge: #1a1d21;
+  --scene-ghost: #17191bd9;
+  --signal: #aab1bb;
+  --gold: #cdd1d7;
+  --primary: #515760;
+  --accent: #c0c7cf;
+  --chart-cpu: #89929b;
+  --chart-copies: #aeb7bd;
+  --chart-resident: #e3e8ec;
+  --chip-pixel: 213 223 236;
+  --portrait-brightness: .91;
+}
+:root[data-palette="black-white"] {
+  --hue: 193 193 193;
+  --metal-rgb: 229 229 229;
+  --scene-base: #f8f8f8;
+  --scene-edge: #e2e2e2;
+  --scene-glow: #ccc;
+  --scene-fade: #ededed;
+  --scene-ink: #151515;
+  --scene-muted: #3c3c3c;
+  --scene-orb-core: #dadada;
+  --scene-orb-middle: #bebebe;
+  --scene-orb-edge: #a9a9a9;
+  --scene-grid: #00000014;
+  --scene-ghost: #ffffffc9;
+  --scene-cover-button: #171717;
+  --scene-cover-ink: #fff;
+  --signal: #bfbfbf;
+  --gold: #eaeaea;
+  --primary: #ededed;
+  --on-primary: #151515;
+  --accent: #e0e0e0;
+  --chart-cpu: #7c7c7c;
+  --chart-copies: #b5b5b5;
+  --chart-resident: #fafafa;
+  --chip-pixel: 245 245 245;
+  --portrait-brightness: .98;
+}
+:root[data-palette="black-gold"] {
+  --hue: 201 153 76;
+  --metal-rgb: 228 188 119;
+  --scene-base: #0d0b08;
+  --scene-edge: #221b11;
+  --scene-glow: #5b3813;
+  --scene-fade: #21160b;
+  --scene-ink: #fffaf0;
+  --scene-muted: #dfd0b6;
+  --scene-orb-core: #c58f3f;
+  --scene-orb-middle: #885924;
+  --scene-orb-edge: #3a2716;
+  --scene-ghost: #17110bd9;
+  --signal: #d8a95f;
+  --gold: #edc987;
+  --primary: #edc987;
+  --on-primary: #20150a;
+  --accent: #e2bc80;
+  --chart-cpu: #9d9283;
+  --chart-copies: #c29455;
+  --chart-resident: #f3d395;
+  --chip-pixel: 255 227 169;
+  --portrait-brightness: .9;
+}
+:root[data-theme="light"][data-palette="red-silver"] { --gold: #3e4f63; --accent: #9b1421; }
+:root[data-theme="light"][data-palette="black-grey"] { --gold: #424852; --accent: #424852; }
+:root[data-theme="light"][data-palette="black-white"] {
+  --bg: #fafafa;
+  --panel: #fff;
+  --surface-raised: #efefef;
+  --border: #bdbdbd;
+  --header-bg: #fcfcfcf7;
+  --gold: #222;
+  --signal: #222;
+  --primary: #171717;
+  --on-primary: #fff;
+  --accent: #252525;
+}
+:root[data-theme="light"][data-palette="black-gold"] {
+  --gold: #6c4b20;
+  --accent: #704e1f;
+  --primary: #74501e;
+  --on-primary: #fff;
+}
